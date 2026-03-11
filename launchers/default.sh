@@ -12,8 +12,14 @@ dt-launchfile-init
 # NOTE: Use the variable DT_REPO_PATH to know the absolute path to your code
 # NOTE: Use `dt-exec COMMAND` to run the main process (blocking process)
 
-# launching app
-dt-exec echo "This is an empty launch script. Update it to launch your application."
+# source ROS environment
+source /opt/ros/noetic/setup.bash 2>/dev/null || source /opt/ros/melodic/setup.bash 2>/dev/null || true
+
+# source Duckietown catkin workspace (provides duckietown_msgs)
+source /code/catkin_ws/devel/setup.bash 2>/dev/null || true
+
+# launching precision braking mission
+dt-exec python3 -u "${DT_REPO_PATH:-/code/ain453}/packages/precision_braking.py"
 
 
 # ----------------------------------------------------------------------------
